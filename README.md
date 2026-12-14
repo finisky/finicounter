@@ -2,6 +2,8 @@
 
 # <img src="https://finicounter.eu.org/logo.png" title="FiniCounter" width="64" align="center"> FiniCounter
 
+[![views](https://finicounter.eu.org/badge?host=finicounter.eu.org)](https://finicounter.eu.org)
+
 [Demo网站](https://finicounter.eu.org/)
 
 [Finisky Garden](https://finisky.eu.org/finicounter)
@@ -41,7 +43,40 @@ FiniCounter:
 
 API限制：
 
-* host参数必须为合法域名且字符串长度小于50，不支持IP地址
+* `host` 参数必须为合法域名且字符串长度不超过 50，不支持 IP 地址或 `localhost`
+* `/counter` 接口需携带匹配的 `Referer` 请求头
+
+### 动态 SVG 徽章（支持 GitHub README / Notion / Markdown）
+
+在不支持执行 `<script>` 的场景（如 GitHub README、个人主页、Notion 或任意 Markdown 页面），可以直接通过图片嵌入实时动态 SVG 徽章：
+
+Markdown：
+
+```markdown
+[![views](https://finicounter.eu.org/badge?host=your.domain)](https://finicounter.eu.org)
+```
+
+HTML：
+
+```html
+<img src="https://finicounter.eu.org/badge?host=your.domain&style=modern&color=blue" alt="views">
+```
+
+可选参数：
+
+| 参数 | 说明 | 可选值 / 默认值 |
+|------|------|------|
+| `host` | 统计的网站域名（必填，合法域名，≤ 50 字符） | 如 `example.com` |
+| `style` | 徽章外观样式 | `modern`（默认，暗黑渐变）/ `pill`（胶囊）/ `flat`（经典 Shields 对齐） |
+| `color` | 右侧数值区主题色 | `blue`（默认）/ `cyan` / `purple` / `green` / `amber` / `rose` / `dark` 或任意 6 位十六进制色值（如 `ff6b6b`） |
+| `label` | 左侧自定义文案（支持中英文，≤ 24 字符） | 默认 `views` |
+| `icon` | 是否显示左侧小眼睛图标 | `1`（默认显示）/ `0`（隐藏） |
+
+示例：
+
+```markdown
+![访问量](https://finicounter.eu.org/badge?host=your.domain&label=访问量&style=pill&color=purple)
+```
 
 ### 注意事项
 

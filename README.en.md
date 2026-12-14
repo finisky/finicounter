@@ -2,6 +2,8 @@
 
 # <img src="https://finicounter.eu.org/logo.png" title="FiniCounter" width="64" align="center"> FiniCounter
 
+[![views](https://finicounter.eu.org/badge?host=finicounter.eu.org)](https://finicounter.eu.org/en)
+
 [Demo](https://finicounter.eu.org/en)
 
 [Finisky Garden](https://finisky.eu.org/finicounter/en)
@@ -40,7 +42,41 @@ You are done! The view count will be shown on your site like this `12,345,678`.
 It is OK to directly use the counter API `https://finicounter.eu.org/counter?host=xxx.com` and customize the javascript yourself.
 
 API Restrictions:
-The host parameter must be a valid domain name with a string length of less than 50 characters. IP addresses are not supported.
+
+* The `host` parameter must be a valid domain name with a length of at most 50 characters. IP addresses and `localhost` are not supported.
+* The `/counter` endpoint requires a matching `Referer` header.
+
+### Dynamic SVG Badge (for GitHub README / Notion / Markdown)
+
+Where `<script>` tags are not allowed (such as GitHub READMEs, profiles, Notion, or Markdown docs), you can embed a live dynamic SVG badge directly as an image:
+
+Markdown:
+
+```markdown
+[![views](https://finicounter.eu.org/badge?host=your.domain)](https://finicounter.eu.org)
+```
+
+HTML:
+
+```html
+<img src="https://finicounter.eu.org/badge?host=your.domain&style=modern&color=blue" alt="views">
+```
+
+Query parameters:
+
+| Parameter | Description | Options / Default |
+|------|------|------|
+| `host` | Domain name to count (required, valid domain, ≤ 50 chars) | e.g. `example.com` |
+| `style` | Badge visual style | `modern` (default, dark gradient) / `pill` / `flat` (Shields-aligned) |
+| `color` | Accent color for the count area | `blue` (default) / `cyan` / `purple` / `green` / `amber` / `rose` / `dark`, or any 6-digit hex (e.g. `ff6b6b`) |
+| `label` | Custom left label (≤ 24 chars) | Default `views` |
+| `icon` | Show/hide the eye icon | `1` (default) / `0` (hide) |
+
+Example:
+
+```markdown
+![visitors](https://finicounter.eu.org/badge?host=your.domain&label=visitors&style=pill&color=purple)
+```
 
 ### Notes
 
