@@ -6,7 +6,7 @@
 
 [Demo网站](https://finicounter.eu.org/)
 
-[Finisky Garden](https://finisky.eu.org/finicounter)
+[Finisky Garden](https://finisky.github.io/finicounter/)
 
 ![FiniCounter Demo](https://raw.githubusercontent.com/finisky/finicounter/master/finicounterdemo.png)
 
@@ -93,7 +93,7 @@ HTML：
 
 ```javascript
 hexo.extend.filter.register('theme_inject', function(injects) {
-  injects.footer.raw('totalpageview', '<div><span><a href="https://finicounter.eu.org/" target="_blank">Total Pageview:</a></span><span id="finicount_views" style="display:inline;padding-left:5px;"></span><div> <script async src="//finicounter.eu.org/finicounter.js"></script>', {}, {cache: false});
+  injects.footer.raw('totalpageview', '<div><span><a href="https://finicounter.eu.org/" target="_blank">Total Pageview:</a></span><span id="finicount_views" style="display:inline;padding-left:5px;"></span></div><script async src="//finicounter.eu.org/finicounter.js"></script>', {}, {cache: false});
 });
 ```
 
@@ -102,4 +102,4 @@ hexo.extend.filter.register('theme_inject', function(injects) {
 
 ## 已知问题
 
-* 重置计数器：如希望删除、初始化或重置计数器，可在这里提 Issue 或发邮件 (邮件在 [这里](https://finisky.eu.org/links/))。
+* 重置计数器：如希望删除、初始化或重置计数器，可在这里提 Issue 或发邮件 (邮件在 [这里](https://finisky.github.io/links/))。

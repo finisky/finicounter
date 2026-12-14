@@ -6,7 +6,7 @@
 
 [Demo](https://finicounter.eu.org/en)
 
-[Finisky Garden](https://finisky.eu.org/finicounter/en)
+[Finisky Garden](https://finisky.github.io/finicounter/)
 
 ![FiniCounter Demo](https://raw.githubusercontent.com/finisky/finicounter/master/finicounterdemo.en.png)
 
@@ -93,7 +93,7 @@ Just add a new js file `totalpageview.js` in the Hexo root folder `scripts/`:
 
 ```javascript
 hexo.extend.filter.register('theme_inject', function(injects) {
-  injects.footer.raw('totalpageview', '<div><span><a href="https://finicounter.eu.org/" target="_blank">Total Pageview:</a></span><span id="finicount_views" style="display:inline;padding-left:5px;"></span><div> <script async src="//finicounter.eu.org/finicounter.js"></script>', {}, {cache: false});
+  injects.footer.raw('totalpageview', '<div><span><a href="https://finicounter.eu.org/" target="_blank">Total Pageview:</a></span><span id="finicount_views" style="display:inline;padding-left:5px;"></span></div><script async src="//finicounter.eu.org/finicounter.js"></script>', {}, {cache: false});
 });
 ```
 
@@ -102,5 +102,4 @@ Leave Hexo NexT Plugin as future work :-) .
 
 ## Known Issues
 
-* Reset Counter: if you want to delete or reset the counter, send me an email (can be found [here](https://finisky.eu.org/links/))
-* Counter Initialization (todo): each key can be initialized one time within 3 days after creation
+* Reset Counter: if you want to delete, initialize, or reset the counter, please open an Issue here or send me an email (can be found [here](https://finisky.github.io/en/links/)).
